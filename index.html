@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>For Zowieee</title>
+  <style>
+    :root {
+      --bg-1: #dff0e4;
+      --bg-2: #eef7f0;
+      --card: rgba(250, 253, 250, 0.92);
+      --border: rgba(127, 176, 142, 0.35);
+      --ink: #19281e;
+      --muted: #566e5e;
+      --accent: #68a880;
+      --accent-2: #8bc4a0;
+      --accent-ink: #0f1d14;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(168, 216, 185, 0.55), transparent 45%),
+        radial-gradient(circle at 85% 88%, rgba(196, 228, 208, 0.65), transparent 50%),
+        linear-gradient(160deg, var(--bg-2), var(--bg-1));
+    }
+
+    .card {
+      width: min(460px, 100%);
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(25, 40, 30, 0.12);
+    }
+
+    .gate { text-align: center; padding: 28px 12px; }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(104, 168, 128, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .gate h1 { margin: 0 0 8px; font-size: 1.55rem; font-weight: 650; }
+    .gate p { margin: 0 0 24px; color: var(--muted); font-size: 0.94rem; line-height: 1.55; }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:active { transform: scale(0.97); }
+
+    .primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: var(--accent-ink);
+      padding: 14px 28px;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 24px rgba(104, 168, 128, 0.35);
+    }
+
+    .stage { display: none; }
+    .stage.show { display: block; }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .pill {
+      background: rgba(104, 168, 128, 0.14);
+      color: var(--ink);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #090e0b;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      aspect-ratio: 4 / 5;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    .letter {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(104, 168, 128, 0.09);
+      border: 1px solid rgba(104, 168, 128, 0.22);
+    }
+    .letter p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .footer {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .caption strong { display: block; font-size: 0.9rem; }
+    .caption span { font-size: 0.78rem; color: var(--muted); }
+    .ghost {
+      background: rgba(25, 40, 30, 0.07);
+      color: var(--ink);
+      padding: 9px 14px;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section class="gate" id="gate">
+      <div class="tag">2026 &rarr; 2027</div>
+      <h1>For Zowieee</h1>
+      <p>Another year ended, and we made it through together.<br />Tap once to open your note.</p>
+      <button class="primary" id="openBtn" type="button">Open for Zowieee</button>
+    </section>
+
+    <section class="stage" id="stage">
+      <div class="top">
+        <span>from Mejia Jarvis Amiel B.</span>
+        <span class="pill" id="status">i love you</span>
+      </div>
+      <div class="frame"><canvas id="scene"></canvas></div>
+
+      <div class="letter">
+        <p>Another year has passed my love and I cant believe we have made it this far sorry if this is short but it is something i made to show my appreciation for you, here&rsquo;s to another year together.</p>
+      </div>
+
+      <div class="footer">
+        <div class="caption">
+          <strong>For Zowieee</strong>
+          <span>Happy new year.</span>
+        </div>
+        <button class="ghost" id="replayBtn" type="button">Replay</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const openBtn = document.getElementById("openBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const gate = document.getElementById("gate");
+    const stage = document.getElementById("stage");
+    const statusEl = document.getElementById("status");
+    const canvas = document.getElementById("scene");
+    const ctx = canvas.getContext("2d");
+
+    const PHRASE = "i love you";
+    const CHARS = ["@", "#", "%", "*", "+", "=", ":", "."];
+    const COLS = 56;
+    const ROWS = 48;
+
+    const CONTOUR = [];
+    for (let i = 0; i < 360; i++) {
+      const t = (i / 360) * Math.PI * 2;
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy =
+        13 * Math.cos(t) -
+        5 * Math.cos(2 * t) -
+        2 * Math.cos(3 * t) -
+        Math.cos(4 * t);
+      CONTOUR.push({ x: hx / 17.2, y: -hy / 17.2 });
+    }
+
+    const stars = Array.from({ length: 58 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      speed: 0.06 + Math.random() * 0.11,
+      drift: (Math.random() - 0.5) * 0.02,
+      size: 0.8 + Math.random() * 1.5,
+      phase: Math.random() * Math.PI * 2,
+    }));
+
+    let startTime = 0;
+    let rafId = 0;
+    let cssW = 400;
+    let cssH = 500;
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cssW = rect.width;
+      cssH = rect.height;
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function pointInContour(px, py) {
+      let inside = false;
+      for (let i = 0, j = CONTOUR.length - 1; i < CONTOUR.length; j = i++) {
+        const xi = CONTOUR[i].x, yi = CONTOUR[i].y;
+        const xj = CONTOUR[j].x, yj = CONTOUR[j].y;
+        const intersect =
+          (yi > py) !== (yj > py) &&
+          px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-9) + xi;
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    function contourDistance(px, py) {
+      let best = Infinity;
+      for (let i = 0; i < CONTOUR.length; i += 2) {
+        const dx = px - CONTOUR[i].x;
+        const dy = py - CONTOUR[i].y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < best) best = d2;
+      }
+      return Math.sqrt(best);
+    }
+
+    function drawStars(elapsed) {
+      for (const s of stars) {
+        const yNorm = (s.y + elapsed * s.speed) % 1;
+        const xNorm = (s.x + Math.sin(elapsed * 0.6 + s.phase) * s.drift + 1) % 1;
+        const px = xNorm * cssW;
+        const py = yNorm * cssH;
+        const alpha = 0.32 + 0.58 * (0.5 + 0.5 * Math.sin(elapsed * 3.2 + s.phase));
+
+        const grad = ctx.createLinearGradient(px, py - 28 * s.size, px, py);
+        grad.addColorStop(0, "rgba(182, 232, 202, 0)");
+        grad.addColorStop(1, `rgba(226, 250, 235, ${alpha * 0.72})`);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = s.size;
+        ctx.beginPath();
+        ctx.moveTo(px, py - 28 * s.size);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(248, 255, 251, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(px, py, s.size * 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawLoveIntro(elapsed) {
+      const charsShown = Math.min(PHRASE.length, Math.floor(elapsed / 0.13) + 1);
+      const typed = PHRASE.slice(0, charsShown);
+      const fadeOut = elapsed > 1.95 ? Math.max(0, 1 - (elapsed - 1.95) / 0.6) : 1;
+      const cursorOn = Math.floor(elapsed * 4.5) % 2 === 0;
+
+      ctx.save();
+      ctx.globalAlpha = fadeOut;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      const glow = ctx.createRadialGradient(
+        cssW * 0.5, cssH * 0.5, 8,
+        cssW * 0.5, cssH * 0.5, cssW * 0.42
+      );
+      glow.addColorStop(0, "rgba(245, 130, 172, 0.22)");
+      glow.addColorStop(1, "rgba(9, 14, 11, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, cssW, cssH);
+
+      const fontSize = Math.max(24, Math.min(44, cssW * 0.1));
+      ctx.font = `600 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+      ctx.fillStyle = "#f7dce8";
+      ctx.shadowColor = "rgba(244, 125, 168, 0.55)";
+      ctx.shadowBlur = 18;
+      ctx.fillText(typed + (cursorOn && elapsed < 2.2 ? "_" : ""), cssW * 0.5, cssH * 0.49);
+      ctx.restore();
+    }
+
+    function drawHeart(elapsed, heartElapsed) {
+      const growT = Math.min(1, heartElapsed / 3.4);
+      const scale = 0.14 + easeOutCubic(growT) * 0.86;
+      const pulse = growT >= 1 ? 1 + Math.sin(elapsed * 2.8) * 0.035 : 1;
+      const heartScale = scale * pulse;
+      const fadeIn = Math.min(1, heartElapsed / 0.55);
+
+      const cx = cssW * 0.5;
+      const cy = cssH * 0.49;
+      const radiusX = cssW * 0.39 * heartScale;
+      const radiusY = cssH * 0.37 * heartScale;
+
+      const glow = ctx.createRadialGradient(
+        cx, cy, cssW * 0.02,
+        cx, cy, cssW * 0.46 * heartScale
+      );
+      glow.addColorStop(0, `rgba(245, 130, 172, ${0.26 * fadeIn})`);
+      glow.addColorStop(0.6, `rgba(130, 196, 158, ${0.08 * fadeIn})`);
+      glow.addColorStop(1, "rgba(9, 14, 11, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, cssW, cssH);
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(radiusX, radiusY);
+      ctx.beginPath();
+      CONTOUR.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+      ctx.closePath();
+      ctx.fillStyle = `rgba(232, 110, 156, ${0.16 * fadeIn})`;
+      ctx.fill();
+      ctx.restore();
+
+      const cellW = cssW / COLS;
+      const cellH = cssH / ROWS;
+      const fontSize = Math.min(cellW * 1.22, cellH * 1.05);
+      ctx.font = `700 ${fontSize.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (let r = 0; r < ROWS; r++) {
+        const py = (r + 0.5) * cellH;
+        const ny = (py - cy) / radiusY;
+        for (let c = 0; c < COLS; c++) {
+          const px = (c + 0.5) * cellW;
+          const nx = (px - cx) / radiusX;
+
+          const dist = contourDistance(nx, ny);
+          const inside = pointInContour(nx, ny);
+          const edge = dist < 0.085;
+          if (!inside && !edge) continue;
+
+          const shade = edge ? 0 : Math.min(1, dist / 0.72);
+          const ch = edge
+            ? "*"
+            : CHARS[Math.min(CHARS.length - 1, 1 + Math.floor(shade * (CHARS.length - 2)))];
+
+          const red = Math.round(255 - shade * 45);
+          const green = Math.round(145 + (1 - shade) * 62);
+          const blue = Math.round(186 + shade * 24);
+          const alpha = (edge ? 0.98 : 0.45 + (1 - shade) * 0.45) * fadeIn;
+
+          ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${alpha.toFixed(2)})`;
+          ctx.fillText(ch, px, py);
+        }
+      }
+    }
+
+    function draw(now) {
+      const elapsed = (now - startTime) / 1000;
+
+      ctx.fillStyle = "#090e0b";
+      ctx.fillRect(0, 0, cssW, cssH);
+
+      drawStars(elapsed);
+
+      const introEnd = 2.4;
+      if (elapsed < introEnd) {
+        drawLoveIntro(elapsed);
+        statusEl.textContent = "i love you";
+      } else {
+        const heartElapsed = elapsed - introEnd;
+        drawHeart(elapsed, heartElapsed);
+        statusEl.textContent = heartElapsed < 3.4
+          ? `growing ${Math.round((heartElapsed / 3.4) * 100)}%`
+          : "2026 -> 2027";
+      }
+
+      rafId = requestAnimationFrame(draw);
+    }
+
+    function startAnim() {
+      cancelAnimationFrame(rafId);
+      resize();
+      startTime = performance.now();
+      rafId = requestAnimationFrame(draw);
+    }
+
+    openBtn.addEventListener("click", () => {
+      gate.style.display = "none";
+      stage.classList.add("show");
+      startAnim();
+    });
+
+    replayBtn.addEventListener("click", startAnim);
+    window.addEventListener("resize", () => {
+      if (stage.classList.contains("show")) resize();
+    });
+  </script>
+</body>
+</html>
