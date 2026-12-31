@@ -84,11 +84,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.74rem;
       color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
     .pill {
       background: rgba(104, 168, 128, 0.14);
@@ -140,6 +146,8 @@
   </style>
 </head>
 <body>
+  <audio id="bgm" src="./theme.mp3" preload="auto" loop></audio>
+
   <main class="card">
     <section class="gate" id="gate">
       <div class="tag">2026 &rarr; 2027</div>
@@ -151,7 +159,10 @@
     <section class="stage" id="stage">
       <div class="top">
         <span>from Mejia Jarvis Amiel B.</span>
-        <span class="pill" id="status">i love you</span>
+        <div class="top-right">
+          <button class="pill" id="audioBtn" type="button">Mute</button>
+          <span class="pill" id="status">i love you</span>
+        </div>
       </div>
       <div class="frame"><canvas id="scene"></canvas></div>
 
@@ -177,6 +188,10 @@
     const statusEl = document.getElementById("status");
     const canvas = document.getElementById("scene");
     const ctx = canvas.getContext("2d");
+    const bgm = document.getElementById("bgm");
+    const audioBtn = document.getElementById("audioBtn");
+
+    let muted = false;
 
     const PHRASE = "i love you";
     const CHARS = ["@", "#", "%", "*", "+", "=", ":", "."];
@@ -398,13 +413,26 @@
       rafId = requestAnimationFrame(draw);
     }
 
+    audioBtn.addEventListener("click", () => {
+      muted = !muted;
+      bgm.muted = muted;
+      audioBtn.textContent = muted ? "Unmute" : "Mute";
+    });
+
     openBtn.addEventListener("click", () => {
       gate.style.display = "none";
       stage.classList.add("show");
+      bgm.currentTime = 0;
+      bgm.play().catch(() => {});
       startAnim();
     });
 
-    replayBtn.addEventListener("click", startAnim);
+    replayBtn.addEventListener("click", () => {
+      bgm.currentTime = 0;
+      bgm.play().catch(() => {});
+      startAnim();
+    });
+
     window.addEventListener("resize", () => {
       if (stage.classList.contains("show")) resize();
     });
