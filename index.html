@@ -8,7 +8,7 @@
     :root {
       --bg-1: #dff0e4;
       --bg-2: #eef7f0;
-      --card: rgba(250, 253, 250, 0.92);
+      --card: rgba(250, 253, 250, 0.90);
       --border: rgba(127, 176, 142, 0.35);
       --ink: #19281e;
       --muted: #566e5e;
@@ -31,9 +31,45 @@
         radial-gradient(circle at 18% 12%, rgba(168, 216, 185, 0.55), transparent 45%),
         radial-gradient(circle at 85% 88%, rgba(196, 228, 208, 0.65), transparent 50%),
         linear-gradient(160deg, var(--bg-2), var(--bg-1));
+      overflow-x: hidden;
+    }
+
+    /* Soft crossfading photo backdrop behind the card */
+    .bg-photos {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bg-photos img {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      object-fit: cover;
+      opacity: 0;
+      filter: blur(5px) saturate(0.88) contrast(0.95);
+      transform: scale(1.04);
+      transition: opacity 1.8s ease, transform 9s ease;
+    }
+    .bg-photos img.active {
+      opacity: 0.24;
+      transform: scale(1.11);
+    }
+    .bg-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(223, 240, 228, 0.35), rgba(15, 29, 20, 0.28) 100%),
+        linear-gradient(160deg, rgba(238, 247, 240, 0.55), rgba(223, 240, 228, 0.62));
     }
 
     .card {
+      position: relative;
+      z-index: 2;
       width: min(460px, 100%);
       background: var(--card);
       backdrop-filter: blur(14px);
@@ -41,7 +77,7 @@
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 20px;
-      box-shadow: 0 24px 60px rgba(25, 40, 30, 0.12);
+      box-shadow: 0 24px 60px rgba(25, 40, 30, 0.16);
     }
 
     .gate { text-align: center; padding: 28px 12px; }
@@ -146,6 +182,13 @@
   </style>
 </head>
 <body>
+  <div class="bg-photos" id="bgPhotos" aria-hidden="true">
+    <img class="active" src="./photo1.jpg" alt="" />
+    <img src="./photo2.jpg" alt="" />
+    <img src="./photo3.jpg" alt="" />
+  </div>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
   <audio id="bgm" src="./theme.mp3" preload="auto" loop></audio>
 
   <main class="card">
@@ -158,7 +201,7 @@
 
     <section class="stage" id="stage">
       <div class="top">
-        <span>from Jarvi ;)</span>
+        <span>from Mejia Jarvis Amiel B.</span>
         <div class="top-right">
           <button class="pill" id="audioBtn" type="button">Mute</button>
           <span class="pill" id="status">i love you</span>
@@ -167,7 +210,7 @@
       <div class="frame"><canvas id="scene"></canvas></div>
 
       <div class="letter">
-        <p>long message example placeholder.</p>
+        <p>Another year has passed my love and I cant believe we have made it this far. It has been an amazing journey with you, Everyday became exciting, every morning with your goodamorningsz hehe, everyday that we kiss eachother before going home feels like a dream come true. My love, I hope that you know that i always give the best that i can, do the best that i can to love you the way im supposed to. No other can replace you in my heart, you will always be my Darling, my baby, my sweetheart, my cutie, my beautiful girl, My Zoie. Welp This was the little something i wanted to show you and i hope you like this simple new year suprise from me hehe, here&rsquo;s to another year together.</p>
       </div>
 
       <div class="footer">
@@ -192,6 +235,28 @@
     const audioBtn = document.getElementById("audioBtn");
 
     let muted = false;
+
+    const bgImgs = Array.from(document.querySelectorAll("#bgPhotos img"));
+    let photoIdx = 0;
+    let photoTimer = null;
+
+    function startPhotoCycle() {
+      if (photoTimer || bgImgs.length < 2) return;
+      photoTimer = setInterval(() => {
+        bgImgs[photoIdx].classList.remove("active");
+        photoIdx = (photoIdx + 1) % bgImgs.length;
+        bgImgs[photoIdx].classList.add("active");
+      }, 5500);
+    }
+
+    // Hide any photo slot that fails to load (e.g., if you only upload 2 photos)
+    bgImgs.forEach((img) => {
+      img.addEventListener("error", () => {
+        img.remove();
+        const idx = bgImgs.indexOf(img);
+        if (idx !== -1) bgImgs.splice(idx, 1);
+      });
+    });
 
     const PHRASE = "i love you";
     const CHARS = ["@", "#", "%", "*", "+", "=", ":", "."];
@@ -422,6 +487,7 @@
     openBtn.addEventListener("click", () => {
       gate.style.display = "none";
       stage.classList.add("show");
+      startPhotoCycle();
       bgm.currentTime = 0;
       bgm.play().catch(() => {});
       startAnim();
