@@ -8,13 +8,15 @@
     :root {
       --bg-1: #dff0e4;
       --bg-2: #eef7f0;
-      --card: rgba(250, 253, 250, 0.90);
+      --card: rgba(250, 253, 250, 0.91);
       --border: rgba(127, 176, 142, 0.35);
       --ink: #19281e;
       --muted: #566e5e;
       --accent: #68a880;
       --accent-2: #8bc4a0;
       --accent-ink: #0f1d14;
+      --ribbon: #e58aa8;
+      --ribbon-dark: #c96a8b;
     }
 
     * { box-sizing: border-box; }
@@ -80,7 +82,8 @@
       box-shadow: 0 24px 60px rgba(25, 40, 30, 0.16);
     }
 
-    .gate { text-align: center; padding: 28px 12px; }
+    /* Gift box gate */
+    .gate { text-align: center; padding: 26px 12px; }
     .tag {
       display: inline-block;
       font-size: 0.72rem;
@@ -92,8 +95,80 @@
       border-radius: 999px;
       margin-bottom: 14px;
     }
-    .gate h1 { margin: 0 0 8px; font-size: 1.55rem; font-weight: 650; }
-    .gate p { margin: 0 0 24px; color: var(--muted); font-size: 0.94rem; line-height: 1.55; }
+    .gate h1 { margin: 0 0 6px; font-size: 1.55rem; font-weight: 650; }
+    .gate p { margin: 0 0 22px; color: var(--muted); font-size: 0.94rem; line-height: 1.55; }
+
+    .gift-btn {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      width: 132px;
+      height: 122px;
+      margin: 0 auto 18px;
+      background: transparent;
+      padding: 0;
+      border-radius: 22px;
+    }
+    .gift-box {
+      position: relative;
+      width: 108px;
+      height: 86px;
+      margin-top: 22px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #9ad0ae, #68a880);
+      box-shadow: 0 14px 28px rgba(25, 40, 30, 0.18);
+    }
+    .gift-box::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 18px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, var(--ribbon), var(--ribbon-dark));
+    }
+    .gift-lid {
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      top: -18px;
+      height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(160deg, #aee0c0, #77b790);
+      box-shadow: 0 6px 14px rgba(25, 40, 30, 0.14);
+      transform-origin: left bottom;
+      transition: transform 0.55s cubic-bezier(.22, 1.35, .36, 1), opacity 0.4s ease;
+    }
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 18px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, var(--ribbon), var(--ribbon-dark));
+    }
+    .gift-bow {
+      position: absolute;
+      left: 50%;
+      top: -14px;
+      width: 34px;
+      height: 16px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      border: 4px solid var(--ribbon-dark);
+      background: var(--ribbon);
+    }
+    .gift-btn.opening .gift-lid {
+      transform: translateY(-28px) rotate(-26deg);
+      opacity: 0;
+    }
+    .gift-btn.opening .gift-box {
+      transform: scale(1.06);
+      transition: transform 0.35s ease;
+    }
 
     button {
       border: 0;
@@ -111,6 +186,56 @@
       padding: 14px 28px;
       font-size: 0.95rem;
       box-shadow: 0 10px 24px rgba(104, 168, 128, 0.35);
+    }
+
+    /* Memory pop-up strip right after opening */
+    .memories {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px;
+      border-radius: 20px;
+      background: rgba(104, 168, 128, 0.11);
+      border: 1px solid rgba(104, 168, 128, 0.25);
+    }
+    .memories.show { display: block; }
+    .memories-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .polaroid {
+      margin: 0;
+      background: #ffffff;
+      padding: 5px 5px 14px;
+      border-radius: 10px;
+      box-shadow: 0 8px 18px rgba(25, 40, 30, 0.12);
+      opacity: 0;
+      transform: translateY(14px) scale(0.9) rotate(var(--rot, 0deg));
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(.2, 1.3, .35, 1);
+    }
+    .polaroid.pop {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(var(--rot, 0deg));
+    }
+    .polaroid:nth-child(1) { --rot: -3deg; }
+    .polaroid:nth-child(2) { --rot: 2deg; }
+    .polaroid:nth-child(3) { --rot: -2deg; }
+    .polaroid img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #dcebe1;
     }
 
     .stage { display: none; }
@@ -195,8 +320,15 @@
     <section class="gate" id="gate">
       <div class="tag">2026 &rarr; 2027</div>
       <h1>For Zowieee</h1>
-      <p>Another year ended, and we made it through together.<br />Tap once to open your note.</p>
-      <button class="primary" id="openBtn" type="button">Open for Zowieee</button>
+      <p>A little box from our year together.<br />Tap the box to pop it open.</p>
+      <button class="gift-btn" id="giftBtn" type="button" aria-label="Open gift box">
+        <span class="gift-box">
+          <span class="gift-lid"><span class="gift-bow"></span></span>
+        </span>
+      </button>
+      <div>
+        <button class="primary" id="openBtn" type="button">Open for Zowieee</button>
+      </div>
     </section>
 
     <section class="stage" id="stage">
@@ -204,9 +336,22 @@
         <span>from Mejia Jarvis Amiel B.</span>
         <div class="top-right">
           <button class="pill" id="audioBtn" type="button">Mute</button>
-          <span class="pill" id="status">i love you</span>
+          <span class="pill" id="status">our year</span>
         </div>
       </div>
+
+      <div class="memories" id="memories">
+        <div class="memories-head">
+          <span>memories from 2026</span>
+          <span>us</span>
+        </div>
+        <div class="polaroid-grid">
+          <figure class="polaroid"><img src="./photo1.jpg" alt="Memory 1" /></figure>
+          <figure class="polaroid"><img src="./photo2.jpg" alt="Memory 2" /></figure>
+          <figure class="polaroid"><img src="./photo3.jpg" alt="Memory 3" /></figure>
+        </div>
+      </div>
+
       <div class="frame"><canvas id="scene"></canvas></div>
 
       <div class="letter">
@@ -225,9 +370,12 @@
 
   <script>
     const openBtn = document.getElementById("openBtn");
+    const giftBtn = document.getElementById("giftBtn");
     const replayBtn = document.getElementById("replayBtn");
     const gate = document.getElementById("gate");
     const stage = document.getElementById("stage");
+    const memories = document.getElementById("memories");
+    const polaroids = Array.from(document.querySelectorAll(".polaroid"));
     const statusEl = document.getElementById("status");
     const canvas = document.getElementById("scene");
     const ctx = canvas.getContext("2d");
@@ -235,6 +383,8 @@
     const audioBtn = document.getElementById("audioBtn");
 
     let muted = false;
+    let opening = false;
+    let popTimers = [];
 
     const bgImgs = Array.from(document.querySelectorAll("#bgPhotos img"));
     let photoIdx = 0;
@@ -249,12 +399,12 @@
       }, 5500);
     }
 
-    // Hide any photo slot that fails to load (e.g., if you only upload 2 photos)
-    bgImgs.forEach((img) => {
+    // Hide missing photo cards gracefully if fewer than 3 images are uploaded
+    document.querySelectorAll("img").forEach((img) => {
       img.addEventListener("error", () => {
-        img.remove();
-        const idx = bgImgs.indexOf(img);
-        if (idx !== -1) bgImgs.splice(idx, 1);
+        const fig = img.closest("figure");
+        if (fig) fig.remove();
+        else img.remove();
       });
     });
 
@@ -471,11 +621,39 @@
       rafId = requestAnimationFrame(draw);
     }
 
+    function popMemories() {
+      popTimers.forEach(clearTimeout);
+      popTimers = [];
+      memories.classList.add("show");
+      polaroids.forEach((p) => p.classList.remove("pop"));
+      polaroids.forEach((p, idx) => {
+        popTimers.push(setTimeout(() => p.classList.add("pop"), 140 + idx * 170));
+      });
+    }
+
     function startAnim() {
       cancelAnimationFrame(rafId);
       resize();
       startTime = performance.now();
       rafId = requestAnimationFrame(draw);
+    }
+
+    function openGift() {
+      if (opening) return;
+      opening = true;
+      giftBtn.classList.add("opening");
+
+      // Start music right on the user's tap so mobile browsers allow it
+      bgm.currentTime = 0;
+      bgm.play().catch(() => {});
+
+      setTimeout(() => {
+        gate.style.display = "none";
+        stage.classList.add("show");
+        startPhotoCycle();
+        popMemories();
+        startAnim();
+      }, 480);
     }
 
     audioBtn.addEventListener("click", () => {
@@ -484,18 +662,13 @@
       audioBtn.textContent = muted ? "Unmute" : "Mute";
     });
 
-    openBtn.addEventListener("click", () => {
-      gate.style.display = "none";
-      stage.classList.add("show");
-      startPhotoCycle();
-      bgm.currentTime = 0;
-      bgm.play().catch(() => {});
-      startAnim();
-    });
+    giftBtn.addEventListener("click", openGift);
+    openBtn.addEventListener("click", openGift);
 
     replayBtn.addEventListener("click", () => {
       bgm.currentTime = 0;
       bgm.play().catch(() => {});
+      popMemories();
       startAnim();
     });
 
